@@ -16,14 +16,14 @@ public class UserMapper {
     }
 
 
-    public UserResponseDto mapToResponse(UserEntity entity) {
+    public UserResponseDto<User> mapToResponse(UserEntity entity) {
         User user = User.builder()
                 .email(entity.getEmail())
                 .UserName(entity.getUserName())
                 .phoneNumber(entity.getPhoneNumber())
                 .build();
 
-        return UserResponseDto.builder()
+        return UserResponseDto.<User>builder()
                 .status("SUCESS")
                 .message("CREATED SUCESSFULLY")
                 .success(true)
