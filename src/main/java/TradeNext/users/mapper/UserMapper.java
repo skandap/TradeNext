@@ -4,7 +4,9 @@ import TradeNext.users.dto.User;
 import TradeNext.users.dto.UserRequestDto;
 import TradeNext.users.dto.UserResponseDto;
 import TradeNext.users.entity.UserEntity;
+import org.springframework.stereotype.Component;
 
+@Component
 public class UserMapper {
 
     public UserEntity mapToUser(UserRequestDto requestDto) {
@@ -29,6 +31,5 @@ public class UserMapper {
                 .success(true)
                 .data(user)
                 .build();
-
     }
 }
